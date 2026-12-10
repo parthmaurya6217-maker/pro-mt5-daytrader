@@ -192,8 +192,8 @@ automation:
     - Increases original monetary risk
     - Changes trade direction
 13. **Circuit breaker** activates after 3 consecutive MCP failures
-14. **Emergency kill switch** (`/trade-auto emergency-stop`) stops all automation, preserves existing stops
-15. **Plan-based only** — every action must come from the original trade plan rules
+15. **Emergency kill switch** (`/trade-auto emergency-stop`) stops all automation, preserves existing stops
+16. **Plan-based only** — every action must come from the original trade plan rules
 
 ## File Structure
 
