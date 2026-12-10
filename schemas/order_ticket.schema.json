@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Order Ticket",
+  "type": "object",
+  "required": [
+    "ticket_id",
+    "plan_id",
+    "created_at_utc",
+    "symbol",
+    "broker_symbol",
+    "account_id_hash",
+    "side",
+    "order_type",
+    "volume_lots",
+    "entry_price",
+    "stop_loss",
+    "take_profit",
+    "take_profit_levels",
+    "risk_amount_account_currency",
+    "risk_percent",
+    "estimated_margin",
+    "estimated_commission",
+    "spread_at_creation",
+    "max_slippage",
+    "reward_risk_ratio",
+    "live_execution_allowed",
+    "confirmation_required",
+    "confirmation_phrase",
+    "risk_checks_passed",
+    "blocked_reasons",
+    "mcp_payload_preview"
+  ],
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^ticket_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Unique ticket identifier: ticket_YYYYMMDD_HHMMSS_SYMBOL"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^plan_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Source trade plan ID"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$"
+    },
+    "broker_symbol": {
+      "type": "string"
+    },
+    "account_id_hash": {
+      "type": "string",
+      "description": "Hashed account ID for audit (never actual account number)"
+    },
+    "side": {
+      "type": "string",
+      "enum": ["buy", "sell"]
+    },
+    "order_type": {
+      "type": "string",
+      "enum": ["market", "limit", "stop", "stop_limit"]
+    },
+    "volume_lots": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Position size in lots"
+    },
+    "entry_price": {
+      "type": "number",
+      "description": "Requested entry price"
+    },
+    "stop_loss": {
+      "type": "number",
+      "description": "Stop loss price"
+    },
+    "take_profit": {
+      "type": "number",
+      "description": "Primary take profit price"
+    },
+    "take_profit_levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["level", "price", "action", "size_percent"],
+        "properties": {
+          "level": { "type": "string", "enum": ["TP1", "TP2", "TP3", "FINAL"] },
+          "price": { "type": "number" },
+          "action": { "type": "string", "enum": ["partial_close", "full_close", "move_sl_to_be", "trail"] },
+          "size_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+        }
+      }
+    },
+    "risk_amount_account_currency": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Risk amount in account currency (USD)"
+    },
+    "risk_percent": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Risk as percentage of account equity"
+    },
+    "estimated_margin": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Estimated margin required"
+    },
+    "estimated_commission": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Estimated commission cost"
+    },
+    "spread_at_creation": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Spread in pips at ticket creation"
+    },
+    "max_slippage": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Maximum allowed slippage in pips"
+    },
+    "reward_risk_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Reward to risk ratio"
+    },
+    "live_execution_allowed": {
+      "type": "boolean",
+      "description": "Whether live execution is permitted (requires confirmation)"
+    },
+    "confirmation_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "confirmation_phrase": {
+      "type": "string",
+      "description": "Exact phrase user must type for live execution"
+    },
+    "risk_checks_passed": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of risk checks that passed"
+    },
+    "blocked_reasons": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Reasons why live execution is blocked (empty if all pass)"
+    },
+    "mcp_payload_preview": {
+      "type": "object",
+      "description": "Preview of the MCP payload that would be sent",
+      "properties": {
+        "method": { "type": "string" },
+        "params": { "type": "object" }
+      }
+    }
+  }
+}

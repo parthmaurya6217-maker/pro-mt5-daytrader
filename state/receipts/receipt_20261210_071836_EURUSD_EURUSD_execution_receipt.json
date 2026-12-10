@@ -1,0 +1,25 @@
+{
+  "receipt_id": "receipt_20261210_071836_EURUSD",
+  "ticket_id": "ticket_20261210_071513_EURUSD",
+  "executed_at_utc": "2026-12-10T07:19:05.029031+00:00",
+  "mcp_server": "metatrader",
+  "broker": "MetaTrader 5",
+  "account_id_hash": "hashed_account_id",
+  "symbol": "EURUSD",
+  "side": "buy",
+  "order_type": "market",
+  "requested_volume": 0.1,
+  "filled_volume": 0.01,
+  "requested_price": 1.0880100000000001,
+  "filled_price": 1.08715,
+  "stop_loss": 0.0,
+  "take_profit": 0.0,
+  "broker_order_id": "11820580773",
+  "broker_position_id": "11820680721",
+  "status": "filled",
+  "raw_response_path": "",
+  "warnings": [
+    "Position closed via emergency/manual close at 1.08715"
+  ],
+  "next_monitoring_action": "Position closed - no further monitoring needed"
+}

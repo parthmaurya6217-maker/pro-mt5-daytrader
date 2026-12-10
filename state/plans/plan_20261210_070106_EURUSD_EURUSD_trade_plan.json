@@ -1,0 +1,74 @@
+{
+  "plan_id": "plan_20261210_070106_EURUSD",
+  "report_id": "report_20261210_070105_EURUSD",
+  "created_at_utc": "2026-12-10T07:01:06.035703+00:00",
+  "expires_at_utc": "2026-12-10T07:31:06.035703+00:00",
+  "symbol": "EURUSD",
+  "broker_symbol": "EURUSD",
+  "asset_class": "forex",
+  "side": "buy",
+  "setup_type": "breakout",
+  "entry_type": "market",
+  "entry_zone": {
+    "min": 1.08799,
+    "max": 1.08903,
+    "ideal": 1.0880100000000001
+  },
+  "exact_entry_if_applicable": null,
+  "stop_loss": 1.0849900000000001,
+  "take_profit_levels": [
+    {
+      "level": "TP1",
+      "price": 1.09403,
+      "action": "partial_close",
+      "size_percent": 50
+    },
+    {
+      "level": "TP2",
+      "price": 1.10003,
+      "action": "full_close",
+      "size_percent": 50
+    }
+  ],
+  "partial_take_profit_rules": {
+    "tp1_close_percent": 50,
+    "tp1_move_sl_to_be": true,
+    "tp2_close_percent": 50,
+    "tp2_trail": true,
+    "trail_start_at_r": 1.0,
+    "trail_distance_pips": 10
+  },
+  "trailing_stop_rules": {
+    "enabled": true,
+    "activation_r": 1.0,
+    "trail_distance_pips": 10,
+    "step_pips": 5
+  },
+  "invalidation_conditions": [
+    "Price closes below stop loss",
+    "Major news event reverses trend",
+    "Session close approaches with no progress"
+  ],
+  "risk_reward": 2.0,
+  "max_risk_percent": 0.5,
+  "max_spread": 2.0,
+  "max_slippage": 1.0,
+  "news_blackout_start": null,
+  "news_blackout_end": null,
+  "position_size_model": {
+    "model": "fixed_percent",
+    "risk_amount": 500,
+    "risk_percent": 0.5,
+    "lot_size": 0.1,
+    "contract_size": 100000,
+    "margin_required": 1000,
+    "leverage_used": 100
+  },
+  "confidence_score": 0.7,
+  "execution_status": "pending",
+  "reasons_for_trade": [
+    "Breakout above resistance with momentum"
+  ],
+  "reasons_against_trade": [],
+  "final_decision": "TRADE"
+}

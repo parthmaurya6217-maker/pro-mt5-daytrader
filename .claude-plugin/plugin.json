@@ -1,0 +1,24 @@
+{
+  "name": "pro-mt5-daytrader",
+  "description": "Professional MT5 Day Trader. Orchestrates the existing day-trader-skill modules for market analysis, trade planning, risk sizing, and MT5 order execution through MCP. Supports forex, indices, commodities, and crypto symbols. Enforces strict safety rules: dry-run by default, explicit confirmation phrase required for live execution, mandatory stop-loss and take-profit, risk limits, and full audit logging.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Parth",
+    "url": ""
+  },
+  "homepage": "https://github.com/Parth/pro-mt5-daytrader",
+  "repository": "https://github.com/Parth/pro-mt5-daytrader",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-skills",
+    "day-trading",
+    "forex",
+    "mt5",
+    "metatrader",
+    "backtesting",
+    "paper-trading",
+    "automated-trading"
+  ],
+  "skills": "./"
+}

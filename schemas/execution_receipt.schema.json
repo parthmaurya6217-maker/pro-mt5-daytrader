@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Execution Receipt",
+  "type": "object",
+  "required": [
+    "receipt_id",
+    "ticket_id",
+    "executed_at_utc",
+    "mcp_server",
+    "broker",
+    "account_id_hash",
+    "symbol",
+    "side",
+    "order_type",
+    "requested_volume",
+    "filled_volume",
+    "requested_price",
+    "filled_price",
+    "stop_loss",
+    "take_profit",
+    "broker_order_id",
+    "broker_position_id",
+    "status",
+    "raw_response_path",
+    "warnings",
+    "next_monitoring_action"
+  ],
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^receipt_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Unique receipt identifier: receipt_YYYYMMDD_HHMMSS_SYMBOL"
+    },
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^ticket_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Source order ticket ID"
+    },
+    "executed_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when order was executed"
+    },
+    "mcp_server": {
+      "type": "string",
+      "description": "MCP server used for execution (e.g., metatrader)"
+    },
+    "broker": {
+      "type": "string",
+      "description": "Broker name (e.g., MetaTrader 5)"
+    },
+    "account_id_hash": {
+      "type": "string",
+      "description": "Hashed account ID"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$"
+    },
+    "side": {
+      "type": "string",
+      "enum": ["buy", "sell"]
+    },
+    "order_type": {
+      "type": "string",
+      "enum": ["market", "limit", "stop", "stop_limit"]
+    },
+    "requested_volume": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Requested volume in lots"
+    },
+    "filled_volume": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Actually filled volume in lots"
+    },
+    "requested_price": {
+      "type": "number",
+      "description": "Requested entry price"
+    },
+    "filled_price": {
+      "type": "number",
+      "description": "Actual fill price"
+    },
+    "stop_loss": {
+      "type": "number",
+      "description": "Stop loss price as set"
+    },
+    "take_profit": {
+      "type": "number",
+      "description": "Take profit price as set"
+    },
+    "broker_order_id": {
+      "type": "string",
+      "description": "Broker's order ID/ticket number"
+    },
+    "broker_position_id": {
+      "type": "string",
+      "description": "Broker's position ID (if position opened)"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["filled", "partial_fill", "rejected", "cancelled", "pending"],
+      "description": "Execution status"
+    },
+    "raw_response_path": {
+      "type": "string",
+      "description": "Path to saved raw MCP response file"
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Any warnings from execution (slippage, partial fill, etc.)"
+    },
+    "next_monitoring_action": {
+      "type": "string",
+      "description": "Recommended next action (e.g., 'Monitor SL at 1.08500, TP at 1.09400')"
+    }
+  }
+}

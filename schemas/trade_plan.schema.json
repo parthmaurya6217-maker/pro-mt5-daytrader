@@ -1,0 +1,312 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Trade Plan",
+  "type": "object",
+  "required": [
+    "plan_id",
+    "report_id",
+    "created_at_utc",
+    "expires_at_utc",
+    "symbol",
+    "broker_symbol",
+    "asset_class",
+    "side",
+    "setup_type",
+    "entry_type",
+    "entry_zone",
+    "exact_entry_if_applicable",
+    "stop_loss",
+    "take_profit_levels",
+    "partial_take_profit_rules",
+    "trailing_stop_rules",
+    "invalidation_conditions",
+    "risk_reward",
+    "max_risk_percent",
+    "max_spread",
+    "max_slippage",
+    "news_blackout_start",
+    "news_blackout_end",
+    "position_size_model",
+    "confidence_score",
+    "execution_status",
+    "reasons_for_trade",
+    "reasons_against_trade",
+    "final_decision"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "pattern": "^plan_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Unique plan identifier: plan_YYYYMMDD_HHMMSS_SYMBOL"
+    },
+    "report_id": {
+      "type": "string",
+      "pattern": "^report_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Source market report ID"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when plan was created"
+    },
+    "expires_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when plan expires"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$",
+      "description": "Trading symbol"
+    },
+    "broker_symbol": {
+      "type": "string",
+      "description": "Symbol as recognized by the broker"
+    },
+    "asset_class": {
+      "type": "string",
+      "enum": ["forex", "index", "commodity", "crypto"]
+    },
+    "side": {
+      "type": "string",
+      "enum": ["buy", "sell"]
+    },
+    "setup_type": {
+      "type": "string",
+      "enum": ["breakout", "pullback", "reversal", "liquidity_sweep", "retest", "momentum_continuation", "mean_reversion"]
+    },
+    "entry_type": {
+      "type": "string",
+      "enum": ["market", "limit", "stop"],
+      "description": "Order type for entry"
+    },
+    "entry_zone": {
+      "type": "object",
+      "required": ["min", "max", "ideal"],
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "ideal": { "type": "number" }
+      }
+    },
+    "exact_entry_if_applicable": {
+      "type": ["number", "null"],
+      "description": "Exact entry price if using limit/stop order"
+    },
+    "stop_loss": {
+      "type": "number",
+      "description": "Stop loss price"
+    },
+    "take_profit_levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["level", "price", "action", "size_percent"],
+        "properties": {
+          "level": { "type": "string", "enum": ["TP1", "TP2", "TP3", "FINAL"] },
+          "price": { "type": "number" },
+          "action": { "type": "string", "enum": ["partial_close", "full_close", "move_sl_to_be", "trail"] },
+          "size_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+        }
+      }
+    },
+    "partial_take_profit_rules": {
+      "type": "object",
+      "required": ["tp1_close_percent", "tp1_move_sl_to_be", "tp2_close_percent", "tp2_trail"],
+      "properties": {
+        "tp1_close_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "tp1_move_sl_to_be": { "type": "boolean" },
+        "tp2_close_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "tp2_trail": { "type": "boolean" },
+        "trail_start_at_r": { "type": "number", "minimum": 0 },
+        "trail_distance_pips": { "type": "number", "minimum": 0 }
+      }
+    },
+    "trailing_stop_rules": {
+      "type": "object",
+      "required": ["enabled", "activation_r", "trail_distance_pips", "step_pips"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "activation_r": { "type": "number", "minimum": 0 },
+        "trail_distance_pips": { "type": "number", "minimum": 0 },
+        "step_pips": { "type": "number", "minimum": 0 }
+      }
+    },
+    "invalidation_conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Conditions that invalidate the trade setup"
+    },
+    "risk_reward": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Overall risk:reward ratio"
+    },
+    "max_risk_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Maximum risk as percentage of account equity"
+    },
+    "max_spread": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Maximum allowed spread in pips"
+    },
+    "max_slippage": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Maximum allowed slippage in pips"
+    },
+    "news_blackout_start": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Start of news blackout window (UTC)"
+    },
+    "news_blackout_end": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "End of news blackout window (UTC)"
+    },
+    "position_size_model": {
+      "type": "object",
+      "required": ["model", "risk_amount", "risk_percent", "lot_size", "contract_size", "margin_required"],
+      "properties": {
+        "model": { "type": "string", "enum": ["fixed_percent", "fixed_amount", "kelly", "volatility_adjusted"] },
+        "risk_amount": { "type": "number", "minimum": 0 },
+        "risk_percent": { "type": "number", "minimum": 0 },
+        "lot_size": { "type": "number", "minimum": 0 },
+        "contract_size": { "type": "number", "minimum": 0 },
+        "margin_required": { "type": "number", "minimum": 0 },
+        "leverage_used": { "type": "number", "minimum": 1 }
+      }
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": ["pending", "executed", "cancelled", "expired", "partial"],
+      "default": "pending"
+    },
+    "reasons_for_trade": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reasons_against_trade": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "final_decision": {
+      "type": "string",
+      "enum": ["TRADE", "WAIT", "NO_TRADE"]
+    },
+    "automation_allowed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this plan allows automated position management"
+    },
+    "management_mode": {
+      "type": "string",
+      "enum": ["manual", "semi_automated", "fully_automated"],
+      "default": "manual",
+      "description": "Level of automation for position management"
+    },
+    "monitoring_interval_seconds": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 300,
+      "default": 30,
+      "description": "Interval between management loop cycles"
+    },
+    "break_even_trigger_r": {
+      "type": "number",
+      "minimum": 0,
+      "default": 1.0,
+      "description": "R multiple at which to move SL to break-even"
+    },
+    "break_even_offset_points": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Additional points to add to break-even (spread/commission buffer)"
+    },
+    "partial_close_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trigger_r", "close_percent", "move_sl_to_be_after"],
+        "properties": {
+          "trigger_r": { "type": "number", "minimum": 0 },
+          "close_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+          "move_sl_to_be_after": { "type": "boolean" }
+        }
+      },
+      "description": "Rules for partial profit taking at specific R multiples"
+    },
+    "trailing_stop_rules": {
+      "type": "object",
+      "required": ["enabled", "activation_r", "trail_distance_pips", "step_pips"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "activation_r": { "type": "number", "minimum": 0 },
+        "trail_distance_pips": { "type": "number", "minimum": 0 },
+        "step_pips": { "type": "number", "minimum": 0 },
+        "trail_type": { "type": "string", "enum": ["fixed", "atr", "chandelier"], "default": "fixed" },
+        "atr_multiplier": { "type": "number", "minimum": 0 }
+      }
+    },
+    "take_profit_modification_rules": {
+      "type": "object",
+      "properties": {
+        "allow_extension": { "type": "boolean", "default": false },
+        "max_extension_r": { "type": "number", "minimum": 0 },
+        "require_confirmation": { "type": "boolean", "default": true }
+      },
+      "description": "Rules for modifying take profit levels after entry"
+    },
+    "maximum_holding_time_minutes": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Maximum time to hold position before forced close (null = no limit)"
+    },
+    "close_on_invalidation": {
+      "type": "boolean",
+      "default": true,
+      "description": "Automatically close when invalidation conditions are met"
+    },
+    "news_exit_rules": {
+      "type": "object",
+      "properties": {
+        "close_on_high_impact": { "type": "boolean", "default": true },
+        "close_before_minutes": { "type": "integer", "minimum": 0, "default": 15 },
+        "reopen_after_minutes": { "type": "integer", "minimum": 0, "default": 30 }
+      },
+      "description": "Rules for handling high-impact news events"
+    },
+    "weekend_exit_rules": {
+      "type": "object",
+      "properties": {
+        "close_before_weekend": { "type": "boolean", "default": true },
+        "hours_before_close": { "type": "integer", "minimum": 0, "default": 2 }
+      },
+      "description": "Rules for handling weekend market closure"
+    },
+    "emergency_exit_rules": {
+      "type": "object",
+      "properties": {
+        "daily_loss_limit_percent": { "type": "number", "minimum": 0, "maximum": 10 },
+        "margin_call_threshold_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "max_drawdown_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "description": "Rules for emergency position closure"
+    },
+    "automation_expires_at_utc": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When automation permission for this plan expires"
+    }
+  }
+}

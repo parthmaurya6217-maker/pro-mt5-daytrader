@@ -1,0 +1,121 @@
+automation:
+  allow_adding_to_losing_positions: false
+  allow_averaging_down: false
+  allow_grid_recovery: false
+  allow_martingale: false
+  allow_risk_increase_after_entry: false
+  allow_stop_loss_widening: false
+  autonomous_entries: false
+  autonomous_position_management: true
+  emergency_kill_switch: false
+  enabled: true
+  max_consecutive_failures: 3
+  monitoring_interval_seconds: 30
+  require_valid_trade_plan: true
+  retry_attempts: 3
+  retry_delay_seconds: 5
+  stop_if_plan_missing: true
+  stop_if_state_unrecoverable: true
+correlations:
+  EURUSD:
+  - DXY
+  - EURJPY
+  - GBPUSD
+  - XAUUSD
+  - US10Y
+  GBPUSD:
+  - DXY
+  - GBPJPY
+  - EURUSD
+  - XAUUSD
+  - UK10Y
+  USDJPY:
+  - DXY
+  - US10Y
+  - JP225
+  - XAUUSD
+  XAUUSD:
+  - DXY
+  - US10Y
+  - US02Y
+  - EURUSD
+  - USDJPY
+execution:
+  default_mode: dry_run
+  default_order_type: market
+  default_time_in_force: gtc
+  max_slippage_pips_major_fx: 1.0
+  max_slippage_pips_minor_fx: 3.0
+  max_spread_pips_major_fx: 2.0
+  max_spread_pips_minor_fx: 5.0
+  require_live_confirmation_phrase: CONFIRM LIVE MT5 ORDER
+freshness:
+  market_report_minutes: 30
+  price_freshness_minutes: 15
+  trade_plan_minutes: 30
+logging:
+  hash_account_id: true
+  log_level: info
+  redact_credentials: true
+  retention_days: 30
+  save_raw_mcp_responses: true
+news:
+  blackout_after_minutes: 15
+  blackout_before_minutes: 15
+  sources:
+  - forexfactory
+  - investing_com
+  - dailyfx
+risk:
+  absolute_max_risk_per_trade_percent: 1.0
+  max_correlated_exposure_percent: 3.0
+  max_daily_loss_percent: 2.0
+  max_risk_per_trade_percent: 0.5
+  min_reward_risk: 1.5
+  require_stop_loss: true
+  require_take_profit: true
+sessions:
+  asia_close: 09:00
+  asia_open: 00:00
+  london_close: '17:00'
+  london_open: 08:00
+  new_york_close: '22:00'
+  new_york_open: '13:00'
+  overlap_close: '17:00'
+  overlap_open: '13:00'
+symbols:
+  allow_broker_suffix_detection: true
+  broker_suffixes:
+  - ''
+  - .
+  - m
+  - pro
+  - raw
+  - ecn
+  default_asset_class: forex
+  major_pairs:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - USDCHF
+  - AUDUSD
+  - USDCAD
+  - NZDUSD
+  - EURGBP
+  - EURJPY
+  - GBPJPY
+time_machine:
+  lookback_days: 60
+  min_sessions: 20
+  replays: 10000
+  seed: 19
+timeframes:
+  execution:
+  - M5
+  - M1
+  higher:
+  - D1
+  - H4
+  intraday:
+  - H1
+  - M15

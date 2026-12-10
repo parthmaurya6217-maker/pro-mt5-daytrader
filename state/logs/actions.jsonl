@@ -1,0 +1,22 @@
+{"event_type": "analysis_started", "data": {"symbol": "EURUSD", "asset_class": "forex", "timestamp": "2026-12-10T06:59:31.307418+00:00"}, "logged_at_utc": "2026-12-10T06:59:31.307418+00:00"}
+{"event_type": "analysis_completed", "data": {"report_id": "report_20261210_065931_EURUSD", "recommendation": "TRADE", "confidence": 0.7}, "logged_at_utc": "2026-12-10T06:59:31.309590+00:00"}
+{"event_type": "analysis_started", "data": {"symbol": "EURUSD", "asset_class": "forex", "timestamp": "2026-12-10T07:01:05.484935+00:00"}, "logged_at_utc": "2026-12-10T07:01:05.484935+00:00"}
+{"event_type": "analysis_completed", "data": {"report_id": "report_20261210_070105_EURUSD", "recommendation": "TRADE", "confidence": 0.7}, "logged_at_utc": "2026-12-10T07:01:05.484935+00:00"}
+{"event_type": "plan_started", "data": {"report_id": "report_20261210_070105_EURUSD", "symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:01:05.484935+00:00"}
+{"event_type": "plan_completed", "data": {"plan_id": "plan_20261210_070106_EURUSD", "side": "buy", "entry": 1.0880100000000001, "stop": 1.0849900000000001, "target": 1.09403}, "logged_at_utc": "2026-12-10T07:01:06.036718+00:00"}
+{"event_type": "execution_started", "data": {"plan_id": "plan_20261210_070106_EURUSD", "mode": "dry_run", "symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:02:52.163474+00:00"}
+{"event_type": "execution_completed", "data": {"ticket_id": "ticket_20261210_070252_EURUSD", "mode": "dry_run", "executed": false, "risk_result": "WARNING"}, "logged_at_utc": "2026-12-10T07:02:52.164474+00:00"}
+{"event_type": "execution_started", "data": {"plan_id": "plan_20261210_070106_EURUSD", "mode": "live", "symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:03:52.545856+00:00"}
+{"event_type": "execution_completed", "data": {"ticket_id": "ticket_20261210_070352_EURUSD", "mode": "dry_run", "executed": false, "risk_result": "WARNING"}, "logged_at_utc": "2026-12-10T07:03:52.545856+00:00"}
+{"event_type": "execution_started", "data": {"plan_id": "plan_20261210_070106_EURUSD", "mode": "live", "symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:04:23.266255+00:00"}
+{"event_type": "execution_completed", "data": {"ticket_id": "ticket_20261210_070423_EURUSD", "mode": "live", "executed": false, "risk_result": "WARNING"}, "logged_at_utc": "2026-12-10T07:04:23.266255+00:00"}
+{"event_type": "execution_started", "data": {"plan_id": "plan_20261210_070106_EURUSD", "mode": "live", "symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:13:21.951136+00:00"}
+{"event_type": "execution_completed", "data": {"ticket_id": "ticket_20261210_071321_EURUSD", "mode": "live", "executed": false, "risk_result": "WARNING"}, "logged_at_utc": "2026-12-10T07:13:21.951136+00:00"}
+{"event_type": "execution_started", "data": {"plan_id": "plan_20261210_070106_EURUSD", "mode": "live", "symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:15:13.464183+00:00"}
+{"event_type": "execution_completed", "data": {"ticket_id": "ticket_20261210_071513_EURUSD", "mode": "live", "executed": true, "risk_result": "PASS"}, "logged_at_utc": "2026-12-10T07:15:13.464183+00:00"}
+{"event_type": "trade_auto_action", "data": {"action": "enable", "symbol": null}, "logged_at_utc": "2026-12-10T07:16:21.444860+00:00"}
+{"event_type": "automation_enabled", "data": {"timestamp": "2026-12-10T07:16:21.453928+00:00"}, "logged_at_utc": "2026-12-10T07:16:21.453928+00:00"}
+{"event_type": "review_started", "data": {"symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:18:36.294858+00:00"}
+{"event_type": "review_completed", "data": {"symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:18:36.296856+00:00"}
+{"event_type": "review_started", "data": {"symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:19:05.030483+00:00"}
+{"event_type": "review_completed", "data": {"symbol": "EURUSD"}, "logged_at_utc": "2026-12-10T07:19:05.031491+00:00"}

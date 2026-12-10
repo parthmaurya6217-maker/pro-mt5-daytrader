@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "pro-mt5-daytrader",
+  "description": "Professional MT5 Day Trader. Orchestrates the existing day-trader-skill modules for market analysis, trade planning, risk sizing, and MT5 order execution through MCP. Supports forex, indices, commodities, and crypto symbols. Enforces strict safety rules: dry-run by default, explicit confirmation phrase required for live execution, mandatory stop-loss and take-profit, risk limits, and full audit logging.",
+  "owner": {
+    "name": "Parth",
+    "url": ""
+  },
+  "plugins": [
+    {
+      "name": "pro-mt5-daytrader",
+      "description": "Professional MT5 Day Trader: market analysis, trade planning, risk sizing, and MT5 order execution through MCP. Features automated position management (break-even, trailing stops, partial closes, invalidation handling), circuit breaker, emergency kill switch, and full audit logging. Built on day-trader-skill v2.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Parth/pro-mt5-daytrader"
+    }
+  ]
+}

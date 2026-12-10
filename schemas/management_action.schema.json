@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Management Action",
+  "type": "object",
+  "required": [
+    "action_id",
+    "created_at_utc",
+    "position_id",
+    "plan_id",
+    "symbol",
+    "action_type",
+    "trigger_rule",
+    "price_before",
+    "stop_loss_before",
+    "stop_loss_after",
+    "take_profit_before",
+    "take_profit_after",
+    "volume_before",
+    "volume_closed",
+    "volume_after",
+    "risk_before",
+    "risk_after",
+    "checks_passed",
+    "blocked_reasons",
+    "mcp_request_path",
+    "mcp_response_path",
+    "verification_status"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "pattern": "^mgmt_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Unique management action identifier: mgmt_YYYYMMDD_HHMMSS_SYMBOL"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when action was initiated"
+    },
+    "position_id": {
+      "type": "string",
+      "description": "Broker position ID/ticket"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^plan_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Linked trade plan ID"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$",
+      "description": "Trading symbol"
+    },
+    "action_type": {
+      "type": "string",
+      "enum": [
+        "HOLD",
+        "MOVE_SL_TO_BREAKEVEN",
+        "TRAIL_STOP",
+        "PARTIAL_CLOSE",
+        "MODIFY_TAKE_PROFIT",
+        "CLOSE_ON_INVALIDATION",
+        "CLOSE_ON_MAX_HOLDING_TIME",
+        "EMERGENCY_CLOSE",
+        "NO_ACTION",
+        "AUTOMATION_BLOCKED"
+      ],
+      "description": "Type of management action taken"
+    },
+    "trigger_rule": {
+      "type": "string",
+      "description": "Specific rule/condition that triggered this action"
+    },
+    "price_before": {
+      "type": "number",
+      "description": "Market price before action (mid price)"
+    },
+    "stop_loss_before": {
+      "type": ["number", "null"],
+      "description": "Stop loss before action"
+    },
+    "stop_loss_after": {
+      "type": ["number", "null"],
+      "description": "Stop loss after action"
+    },
+    "take_profit_before": {
+      "type": ["number", "null"],
+      "description": "Take profit before action"
+    },
+    "take_profit_after": {
+      "type": ["number", "null"],
+      "description": "Take profit after action"
+    },
+    "volume_before": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Position volume before action (lots)"
+    },
+    "volume_closed": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "Volume closed by this action (lots)"
+    },
+    "volume_after": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Position volume after action (lots)"
+    },
+    "risk_before": {
+      "type": "number",
+      "description": "Monetary risk before action (account currency)"
+    },
+    "risk_after": {
+      "type": "number",
+      "description": "Monetary risk after action (account currency)"
+    },
+    "checks_passed": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of risk checks that passed"
+    },
+    "blocked_reasons": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Reasons why action was blocked (if any)"
+    },
+    "mcp_request_path": {
+      "type": "string",
+      "description": "Path to saved MCP request JSON"
+    },
+    "mcp_response_path": {
+      "type": "string",
+      "description": "Path to saved MCP response JSON"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["verified", "partial", "failed", "pending"],
+      "description": "Whether broker state matches expected state after action"
+    },
+    "account_id_hash": {
+      "type": "string",
+      "description": "Hashed account ID for audit"
+    },
+    "current_r_multiple": {
+      "type": "number",
+      "description": "Current R multiple at time of action"
+    },
+    "unrealized_pnl": {
+      "type": "number",
+      "description": "Unrealized P&L at time of action"
+    },
+    "spread_pips": {
+      "type": "number",
+      "description": "Current spread in pips"
+    },
+    "session": {
+      "type": "string",
+      "enum": ["asia", "london", "new_york", "london_ny_overlap", "closed"],
+      "description": "Trading session at time of action"
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Any warnings generated during action"
+    },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Any errors encountered"
+    }
+  }
+}

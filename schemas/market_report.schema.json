@@ -1,0 +1,327 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Market Report",
+  "type": "object",
+  "required": [
+    "report_id",
+    "created_at_utc",
+    "symbol",
+    "asset_class",
+    "broker_symbol",
+    "current_price",
+    "spread",
+    "session",
+    "market_status",
+    "data_sources",
+    "timeframes",
+    "higher_timeframe_bias",
+    "intraday_bias",
+    "trend_analysis",
+    "market_structure",
+    "support_levels",
+    "resistance_levels",
+    "liquidity_zones",
+    "volatility_analysis",
+    "news_risk",
+    "macro_context",
+    "correlation_context",
+    "time_machine_results",
+    "setup_candidates",
+    "no_trade_conditions",
+    "confidence_score",
+    "recommendation",
+    "notes"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "pattern": "^report_\\d{8}_\\d{6}_[A-Z0-9]+$",
+      "description": "Unique report identifier: report_YYYYMMDD_HHMMSS_SYMBOL"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when report was created"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$",
+      "description": "Trading symbol (e.g., EURUSD, GBPUSD, XAUUSD)"
+    },
+    "asset_class": {
+      "type": "string",
+      "enum": ["forex", "index", "commodity", "crypto"],
+      "description": "Asset class of the symbol"
+    },
+    "broker_symbol": {
+      "type": "string",
+      "description": "Symbol as recognized by the broker (may include suffix)"
+    },
+    "current_price": {
+      "type": "object",
+      "required": ["bid", "ask", "mid", "timestamp_utc"],
+      "properties": {
+        "bid": { "type": "number" },
+        "ask": { "type": "number" },
+        "mid": { "type": "number" },
+        "timestamp_utc": { "type": "string", "format": "date-time" }
+      }
+    },
+    "spread": {
+      "type": "object",
+      "required": ["pips", "points", "raw"],
+      "properties": {
+        "pips": { "type": "number", "minimum": 0 },
+        "points": { "type": "number", "minimum": 0 },
+        "raw": { "type": "number", "minimum": 0 }
+      }
+    },
+    "session": {
+      "type": "string",
+      "enum": ["asia", "london", "new_york", "london_ny_overlap", "closed"],
+      "description": "Current trading session"
+    },
+    "market_status": {
+      "type": "string",
+      "enum": ["open", "closed", "pre_market", "post_market"],
+      "description": "Market open/closed status"
+    },
+    "data_sources": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of data sources used (MT5, Yahoo, etc.)"
+    },
+    "timeframes": {
+      "type": "object",
+      "required": ["higher", "intraday", "execution"],
+      "properties": {
+        "higher": { "type": "array", "items": { "type": "string" } },
+        "intraday": { "type": "array", "items": { "type": "string" } },
+        "execution": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "higher_timeframe_bias": {
+      "type": "object",
+      "required": ["direction", "strength", "key_levels", "notes"],
+      "properties": {
+        "direction": { "type": "string", "enum": ["bullish", "bearish", "neutral"] },
+        "strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+        "key_levels": { "type": "array", "items": { "type": "number" } },
+        "notes": { "type": "string" }
+      }
+    },
+    "intraday_bias": {
+      "type": "object",
+      "required": ["direction", "strength", "structure", "notes"],
+      "properties": {
+        "direction": { "type": "string", "enum": ["bullish", "bearish", "neutral"] },
+        "strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+        "structure": { "type": "string", "enum": ["trending", "ranging", "breakout", "mean_reversion"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "trend_analysis": {
+      "type": "object",
+      "required": ["primary_trend", "trend_strength", "notes"],
+      "properties": {
+        "primary_trend": { "type": "string", "enum": ["up", "down", "sideways"] },
+        "trend_strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+        "adx_if_available": { "type": ["number", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "market_structure": {
+      "type": "object",
+      "required": ["structure_type", "swing_highs", "swing_lows", "break_of_structure", "notes"],
+      "properties": {
+        "structure_type": { "type": "string", "enum": ["higher_highs_higher_lows", "lower_highs_lower_lows", "equal_highs_equal_lows", "mixed"] },
+        "swing_highs": { "type": "array", "items": { "type": "number" } },
+        "swing_lows": { "type": "array", "items": { "type": "number" } },
+        "break_of_structure": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "support_levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["price", "strength", "type", "timeframe"],
+        "properties": {
+          "price": { "type": "number" },
+          "strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+          "type": { "type": "string", "enum": ["horizontal", "trendline", "fibonacci", "pivot", "moving_average", "volume_profile"] },
+          "timeframe": { "type": "string" },
+          "tested_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "resistance_levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["price", "strength", "type", "timeframe"],
+        "properties": {
+          "price": { "type": "number" },
+          "strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+          "type": { "type": "string", "enum": ["horizontal", "trendline", "fibonacci", "pivot", "moving_average", "volume_profile"] },
+          "timeframe": { "type": "string" },
+          "tested_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "liquidity_zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["price", "type", "strength", "description"],
+        "properties": {
+          "price": { "type": "number" },
+          "type": { "type": "string", "enum": ["buy_side", "sell_side", "both"] },
+          "strength": { "type": "string", "enum": ["high", "medium", "low"] },
+          "description": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "volatility_analysis": {
+      "type": "object",
+      "required": ["atr_pips", "atr_percent", "volatility_regime", "expected_range_pips", "notes"],
+      "properties": {
+        "atr_pips": { "type": "number", "minimum": 0 },
+        "atr_percent": { "type": "number", "minimum": 0 },
+        "volatility_regime": { "type": "string", "enum": ["low", "normal", "high", "extreme"] },
+        "expected_range_pips": { "type": "number", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "news_risk": {
+      "type": "object",
+      "required": ["upcoming_events", "blackout_active", "high_impact_events", "notes"],
+      "properties": {
+        "upcoming_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["event", "time_utc", "impact", "currency"],
+            "properties": {
+              "event": { "type": "string" },
+              "time_utc": { "type": "string", "format": "date-time" },
+              "impact": { "type": "string", "enum": ["high", "medium", "low"] },
+              "currency": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "blackout_active": { "type": "boolean" },
+        "high_impact_events": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "macro_context": {
+      "type": "object",
+      "required": ["dxy_trend", "yield_curve", "risk_sentiment", "central_bank_bias", "notes"],
+      "properties": {
+        "dxy_trend": { "type": "string", "enum": ["bullish", "bearish", "neutral"] },
+        "yield_curve": { "type": "string", "enum": ["steepening", "flattening", "inverted", "normal"] },
+        "risk_sentiment": { "type": "string", "enum": ["risk_on", "risk_off", "neutral"] },
+        "central_bank_bias": { "type": "string", "enum": ["hawkish", "dovish", "neutral"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "correlation_context": {
+      "type": "object",
+      "required": ["correlated_symbols", "correlation_strength", "divergence_notes"],
+      "properties": {
+        "correlated_symbols": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["symbol", "correlation", "timeframe"],
+            "properties": {
+              "symbol": { "type": "string" },
+              "correlation": { "type": "number", "minimum": -1, "maximum": 1 },
+              "timeframe": { "type": "string" },
+              "direction": { "type": "string", "enum": ["aligned", "diverging", "neutral"] }
+            }
+          }
+        },
+        "correlation_strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+        "divergence_notes": { "type": "string" }
+      }
+    },
+    "time_machine_results": {
+      "type": "object",
+      "required": ["available", "sample_size", "similar_setups", "win_rate", "avg_r", "max_adverse_excursion", "max_favorable_excursion", "time_to_target_estimate", "failure_conditions", "limitations", "verdict"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "sample_size": { "type": "integer", "minimum": 0 },
+        "similar_setups": { "type": "integer", "minimum": 0 },
+        "win_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "avg_r": { "type": "number" },
+        "max_adverse_excursion": { "type": "number", "minimum": 0 },
+        "max_favorable_excursion": { "type": "number", "minimum": 0 },
+        "time_to_target_estimate": { "type": "string" },
+        "failure_conditions": { "type": "array", "items": { "type": "string" } },
+        "limitations": { "type": "string" },
+        "verdict": { "type": "string" }
+      }
+    },
+    "setup_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["setup_type", "direction", "entry_zone", "stop_loss", "take_profit_levels", "risk_reward", "probability", "confidence", "reasoning"],
+        "properties": {
+          "setup_type": { "type": "string", "enum": ["breakout", "pullback", "reversal", "liquidity_sweep", "retest", "momentum_continuation", "mean_reversion"] },
+          "direction": { "type": "string", "enum": ["long", "short"] },
+          "entry_zone": {
+            "type": "object",
+            "required": ["min", "max", "ideal"],
+            "properties": {
+              "min": { "type": "number" },
+              "max": { "type": "number" },
+              "ideal": { "type": "number" }
+            }
+          },
+          "stop_loss": { "type": "number" },
+          "take_profit_levels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["level", "price", "action"],
+              "properties": {
+                "level": { "type": "string", "enum": ["TP1", "TP2", "TP3", "FINAL"] },
+                "price": { "type": "number" },
+                "action": { "type": "string", "enum": ["partial_close", "full_close", "move_sl_to_be", "trail"] }
+              }
+            }
+          },
+          "risk_reward": { "type": "number", "minimum": 0 },
+          "probability": { "type": "number", "minimum": 0, "maximum": 1 },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "reasoning": { "type": "string" }
+        }
+      }
+    },
+    "no_trade_conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Explicit reasons why a trade should NOT be taken"
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Overall confidence in the analysis (0-1)"
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": ["TRADE", "WAIT", "NO_TRADE"],
+      "description": "Final trading recommendation"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes from the analyst"
+    }
+  }
+}
