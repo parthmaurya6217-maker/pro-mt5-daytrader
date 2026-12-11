@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Training Cycle",
+  "type": "object",
+  "required": [
+    "cycle_id",
+    "run_id",
+    "started_at_utc",
+    "status",
+    "symbol",
+    "market_session"
+  ],
+  "properties": {
+    "cycle_id": {
+      "type": "string",
+      "pattern": "^cycle_\\d{8}_\\d{6}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_\\d{8}_\\d{6}$"
+    },
+    "started_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at_utc": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["running", "completed", "failed", "skipped"]
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$"
+    },
+    "market_session": {
+      "type": "string",
+      "enum": ["asia", "london", "new_york", "london_ny_overlap", "closed"]
+    },
+    "market_snapshot_id": {
+      "type": ["string", "null"]
+    },
+    "report_id": {
+      "type": ["string", "null"]
+    },
+    "plan_id": {
+      "type": ["string", "null"]
+    },
+    "ticket_id": {
+      "type": ["string", "null"]
+    },
+    "receipt_id": {
+      "type": ["string", "null"]
+    },
+    "action": {
+      "type": "string",
+      "enum": ["TRADE", "WAIT", "NO_TRADE", "BLOCKED", "HOLD", "MOVE_SL_TO_BREAKEVEN", "TRAIL_STOP", "PARTIAL_CLOSE", "MODIFY_TAKE_PROFIT", "CLOSE_ON_INVALIDATION", "CLOSE_ON_MAX_HOLDING_TIME", "EMERGENCY_CLOSE", "NO_ACTION", "AUTOMATION_BLOCKED"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reasons_for": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reasons_against": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risk_checks": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "blocked_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "error": {
+      "type": ["string", "null"]
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

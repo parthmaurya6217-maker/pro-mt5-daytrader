@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Market Snapshot",
+  "type": "object",
+  "required": [
+    "snapshot_id",
+    "symbol",
+    "timestamp_utc",
+    "bid",
+    "ask",
+    "mid",
+    "spread_pips",
+    "session",
+    "market_status"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^snap_\\d{8}_\\d{6}$"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "bid": { "type": "number" },
+    "ask": { "type": "number" },
+    "mid": { "type": "number" },
+    "spread_pips": { "type": "number", "minimum": 0 },
+    "spread_points": { "type": "integer", "minimum": 0 },
+    "session": {
+      "type": "string",
+      "enum": ["asia", "london", "new_york", "london_ny_overlap", "closed"]
+    },
+    "market_status": {
+      "type": "string",
+      "enum": ["open", "closed", "pre_market", "post_market"]
+    },
+    "d1_trend": { "type": "string" },
+    "h4_trend": { "type": "string" },
+    "h1_structure": { "type": "string" },
+    "m15_structure": { "type": "string" },
+    "support_levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["price", "strength", "type", "timeframe"],
+        "properties": {
+          "price": { "type": "number" },
+          "strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+          "type": { "type": "string", "enum": ["horizontal", "trendline", "fibonacci", "pivot", "moving_average", "volume_profile"] },
+          "timeframe": { "type": "string" },
+          "tested_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "resistance_levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["price", "strength", "type", "timeframe"],
+        "properties": {
+          "price": { "type": "number" },
+          "strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+          "type": { "type": "string", "enum": ["horizontal", "trendline", "fibonacci", "pivot", "moving_average", "volume_profile"] },
+          "timeframe": { "type": "string" },
+          "tested_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "liquidity_zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["price", "type", "strength", "description"],
+        "properties": {
+          "price": { "type": "number" },
+          "type": { "type": "string", "enum": ["buy_side", "sell_side", "both"] },
+          "strength": { "type": "string", "enum": ["high", "medium", "low"] },
+          "description": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "volatility": {
+      "type": "object",
+      "required": ["atr_pips", "atr_percent", "volatility_regime", "expected_range_pips"],
+      "properties": {
+        "atr_pips": { "type": "number", "minimum": 0 },
+        "atr_percent": { "type": "number", "minimum": 0 },
+        "volatility_regime": { "type": "string", "enum": ["low", "normal", "high", "extreme"] },
+        "expected_range_pips": { "type": "number", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "news_risk": {
+      "type": "object",
+      "required": ["upcoming_events", "blackout_active", "high_impact_events"],
+      "properties": {
+        "upcoming_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["event", "time_utc", "impact", "currency"],
+            "properties": {
+              "event": { "type": "string" },
+              "time_utc": { "type": "string", "format": "date-time" },
+              "impact": { "type": "string", "enum": ["high", "medium", "low"] },
+              "currency": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "blackout_active": { "type": "boolean" },
+        "high_impact_events": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "macro_context": {
+      "type": "object",
+      "required": ["dxy_trend", "yield_curve", "risk_sentiment", "central_bank_bias"],
+      "properties": {
+        "dxy_trend": { "type": "string", "enum": ["bullish", "bearish", "neutral"] },
+        "yield_curve": { "type": "string", "enum": ["steepening", "flattening", "inverted", "normal"] },
+        "risk_sentiment": { "type": "string", "enum": ["risk_on", "risk_off", "neutral"] },
+        "central_bank_bias": { "type": "string", "enum": ["hawkish", "dovish", "neutral"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "correlation_context": {
+      "type": "object",
+      "required": ["correlated_symbols", "correlation_strength", "divergence_notes"],
+      "properties": {
+        "correlated_symbols": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["symbol", "correlation", "timeframe"],
+            "properties": {
+              "symbol": { "type": "string" },
+              "correlation": { "type": "number", "minimum": -1, "maximum": 1 },
+              "timeframe": { "type": "string" },
+              "direction": { "type": "string", "enum": ["aligned", "diverging", "neutral"] }
+            }
+          }
+        },
+        "correlation_strength": { "type": "string", "enum": ["strong", "moderate", "weak"] },
+        "divergence_notes": { "type": "string" }
+      }
+    },
+    "raw_data": { "type": "object" }
+  }
+}

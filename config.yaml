@@ -119,3 +119,70 @@ timeframes:
   intraday:
   - H1
   - M15
+
+# Training configuration
+training:
+  enabled: false
+  demo_only: true
+  autonomous_entries: true
+  autonomous_management: true
+  default_symbols:
+    - EURUSD
+  scan_interval_seconds: 60
+  position_monitor_interval_seconds: 15
+  strategy_review_after_closed_trades: 20
+  minimum_trades_for_challenger: 100
+  minimum_out_of_sample_trades: 30
+  max_challengers_per_review: 5
+  require_time_machine: true
+  require_verified_demo_account: true
+  prevent_duplicate_workers: true
+  persist_across_restart: true
+
+  # Training risk limits (stricter than live)
+  risk_per_trade_percent: 0.25
+  absolute_max_risk_per_trade_percent: 0.50
+  max_daily_loss_percent: 1.50
+  max_weekly_loss_percent: 3.00
+  max_total_open_risk_percent: 1.00
+  max_simultaneous_positions: 3
+  max_positions_per_symbol: 1
+  min_reward_risk: 1.50
+  max_consecutive_losses: 5
+  daily_trade_limit: 10
+  cooldown_after_loss_minutes: 15
+  cooldown_after_consecutive_losses_minutes: 60
+
+  # Self-improvement
+  enable_bounded_optimisation: true
+  enable_strategy_promotion: true
+  enable_automatic_rollback: true
+
+  # Daemon settings
+  daemon:
+    pid_file: "./training/daemon.pid"
+    state_file: "./training/state/daemon_state.json"
+    log_file: "./training/logs/daemon.log"
+    max_consecutive_failures: 3
+    recovery_timeout_seconds: 300
+    respect_market_hours: true
+    trade_sessions:
+      - london
+      - new_york
+      - overlap
+    avoid_sessions: []
+
+  # Training daemon config
+  training_daemon:
+    symbols:
+      - EURUSD
+    scan_interval_seconds: 60
+    position_monitor_interval_seconds: 15
+    strategy_review_after_closed_trades: 20
+    minimum_trades_for_challenger: 100
+    minimum_out_of_sample_trades: 30
+    max_challengers_per_review: 5
+    require_time_machine: true
+    require_verified_demo_account: true
+    prevent_duplicate_workers: true
+    persist_across_restart: true

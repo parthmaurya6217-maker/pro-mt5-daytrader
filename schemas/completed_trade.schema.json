@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Completed Trade",
+  "type": "object",
+  "required": [
+    "trade_id",
+    "training_run_id",
+    "cycle_id",
+    "symbol",
+    "side",
+    "plan_id",
+    "report_id",
+    "ticket_id",
+    "receipt_id",
+    "planned_entry",
+    "planned_sl",
+    "planned_tp",
+    "planned_volume",
+    "planned_risk",
+    "planned_reward",
+    "planned_rr",
+    "actual_entry",
+    "actual_sl",
+    "actual_tp",
+    "actual_volume",
+    "actual_exit_price",
+    "exit_reason",
+    "realized_pnl",
+    "realized_r",
+    "max_favourable_excursion",
+    "max_adverse_excursion",
+    "outcome",
+    "entry_time_utc",
+    "exit_time_utc",
+    "holding_time_minutes",
+    "entry_slippage_pips",
+    "exit_slippage_pips",
+    "spread_at_entry",
+    "spread_at_exit",
+    "commission",
+    "swap",
+    "management_actions",
+    "partial_closes",
+    "sl_moves",
+    "tp_moves",
+    "outcome",
+    "reviewed"
+  ],
+  "properties": {
+    "trade_id": {
+      "type": "string",
+      "pattern": "^trade_\\d{8}_\\d{6}_[A-Z0-9]+$"
+    },
+    "training_run_id": {
+      "type": "string",
+      "pattern": "^run_\\d{8}_\\d{6}$"
+    },
+    "cycle_id": {
+      "type": "string",
+      "pattern": "^cycle_\\d{8}_\\d{6}$"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$"
+    },
+    "side": {
+      "type": "string",
+      "enum": ["buy", "sell"]
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^plan_\\d{8}_\\d{6}_[A-Z0-9]+$"
+    },
+    "report_id": {
+      "type": "string",
+      "pattern": "^report_\\d{8}_\\d{6}_[A-Z0-9]+$"
+    },
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^ticket_\\d{8}_\\d{6}_[A-Z0-9]+$"
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^receipt_\\d{8}_\\d{6}_[A-Z0-9]+$"
+    },
+    "planned_entry": { "type": "number" },
+    "planned_sl": { "type": "number" },
+    "planned_tp": { "type": "number" },
+    "planned_volume": { "type": "number", "minimum": 0 },
+    "planned_risk": { "type": "number", "minimum": 0 },
+    "planned_reward": { "type": "number", "minimum": 0 },
+    "planned_rr": { "type": "number", "minimum": 0 },
+    "actual_entry": { "type": "number" },
+    "actual_sl": { "type": "number" },
+    "actual_tp": { "type": "number" },
+    "actual_volume": { "type": "number", "minimum": 0 },
+    "actual_exit_price": { "type": "number" },
+    "exit_reason": {
+      "type": "string",
+      "enum": ["TP", "SL", "INVALIDATION", "MAX_TIME", "EMERGENCY", "MANUAL", "PARTIAL_TP", "TRAILING_SL"]
+    },
+    "realized_pnl": { "type": "number" },
+    "realized_r": { "type": "number" },
+    "max_favourable_excursion": { "type": "number", "minimum": 0 },
+    "max_adverse_excursion": { "type": "number", "minimum": 0 },
+    "outcome": {
+      "type": "string",
+      "enum": ["win", "loss", "breakeven"]
+    },
+    "entry_time_utc": { "type": "string", "format": "date-time" },
+    "exit_time_utc": { "type": "string", "format": "date-time" },
+    "holding_time_minutes": { "type": "number", "minimum": 0 },
+    "entry_slippage_pips": { "type": "number" },
+    "exit_slippage_pips": { "type": "number" },
+    "spread_at_entry": { "type": "number", "minimum": 0 },
+    "spread_at_exit": { "type": "number", "minimum": 0 },
+    "commission": { "type": "number", "minimum": 0 },
+    "swap": { "type": "number" },
+    "management_actions": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "partial_closes": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "sl_moves": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "tp_moves": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["win", "loss", "breakeven"]
+    },
+    "reviewed": { "type": "boolean", "default": false },
+    "review_id": { "type": ["string", "null"] },
+    "mistake_classification": { "type": ["string", "null"] },
+    "review_notes": { "type": "string" }
+  }
+}

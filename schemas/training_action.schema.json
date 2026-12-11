@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Training Management Action",
+  "type": "object",
+  "required": [
+    "action_id",
+    "created_at_utc",
+    "position_id",
+    "plan_id",
+    "symbol",
+    "action_type",
+    "trigger_rule",
+    "price_before",
+    "stop_loss_before",
+    "stop_loss_after",
+    "take_profit_before",
+    "take_profit_after",
+    "volume_before",
+    "volume_closed",
+    "volume_after",
+    "risk_before",
+    "risk_after",
+    "checks_passed",
+    "blocked_reasons",
+    "mcp_request_path",
+    "mcp_response_path",
+    "verification_status",
+    "account_id_hash",
+    "current_r_multiple",
+    "unrealized_pnl",
+    "spread_pips",
+    "session"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "pattern": "^mgmt_\\d{8}_\\d{6}_[A-Z0-9]+$"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "position_id": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^plan_\\d{8}_\\d{6}_[A-Z0-9]+$"
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{1,10}$"
+    },
+    "action_type": {
+      "type": "string",
+      "enum": ["HOLD", "MOVE_SL_TO_BREAKEVEN", "TRAIL_STOP", "PARTIAL_CLOSE", "MODIFY_TAKE_PROFIT", "CLOSE_ON_INVALIDATION", "CLOSE_ON_MAX_HOLDING_TIME", "CLOSE_BEFORE_CONFIGURED_NEWS", "CLOSE_AT_SESSION_END", "EMERGENCY_CLOSE", "NO_ACTION", "AUTOMATION_BLOCKED"]
+    },
+    "trigger_rule": {
+      "type": "string"
+    },
+    "price_before": {
+      "type": "number"
+    },
+    "stop_loss_before": {
+      "type": ["number", "null"]
+    },
+    "stop_loss_after": {
+      "type": ["number", "null"]
+    },
+    "take_profit_before": {
+      "type": ["number", "null"]
+    },
+    "take_profit_after": {
+      "type": ["number", "null"]
+    },
+    "volume_before": {
+      "type": "number",
+      "minimum": 0
+    },
+    "volume_closed": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0
+    },
+    "volume_after": {
+      "type": "number",
+      "minimum": 0
+    },
+    "risk_before": {
+      "type": "number"
+    },
+    "risk_after": {
+      "type": "number"
+    },
+    "checks_passed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blocked_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "mcp_request_path": {
+      "type": "string"
+    },
+    "mcp_response_path": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["verified", "partial", "failed", "pending"]
+    },
+    "account_id_hash": {
+      "type": "string"
+    },
+    "current_r_multiple": {
+      "type": "number"
+    },
+    "unrealized_pnl": {
+      "type": "number"
+    },
+    "spread_pips": {
+      "type": "number",
+      "minimum": 0
+    },
+    "session": {
+      "type": "string",
+      "enum": ["asia", "london", "new_york", "london_ny_overlap", "closed"]
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
